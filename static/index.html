@@ -27,6 +27,19 @@
   .src a { color:var(--green); word-break:break-all; font-size:.88rem; }
   .advice { background:#eef6f1; border-radius:10px; padding:.7rem .9rem; margin-top:.8rem; }
   .err { color:#b02a2a; font-weight:700; }
+  .intro { text-align:center; font-size:1.05rem; line-height:2; padding:1.4rem 1.2rem; }
+  .intro b { color:var(--green); }
+  h2 { color:var(--green-d); font-size:1.3rem; margin:1.6rem 0 .6rem; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.8rem; }
+  .step { background:#fff; border-radius:14px; padding:1rem; box-shadow:0 4px 18px rgba(0,0,0,.06); text-align:center; }
+  .step .ic { font-size:2rem; }
+  .step h3 { margin:.3rem 0; color:var(--green-d); font-size:1.05rem; }
+  .step p { margin:0; color:var(--mut); font-size:.92rem; line-height:1.7; }
+  .src-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:.8rem; }
+  .src { background:#fff; border-radius:14px; padding:1rem; box-shadow:0 4px 18px rgba(0,0,0,.06); border-top:4px solid var(--green); }
+  .src h3 { margin:0 0 .4rem; font-size:1rem; color:var(--green-d); }
+  .src ul { margin:0; padding:0 1.1rem 0 0; color:var(--mut); font-size:.9rem; line-height:1.9; }
+  .pill { display:block; text-align:center; background:var(--green); color:#fff; border-radius:12px; padding:.8rem; margin-top:1rem; font-weight:700; }
   footer { text-align:center; color:var(--mut); font-size:.85rem; padding:0 1rem 2rem; }
 </style>
 </head>
@@ -48,6 +61,38 @@
     <div class="hint">يمكنك الاكتفاء بالنص أو الصورة أو الجمع بينهما. لا نحتفظ بما ترسله.</div>
   </div>
   <div id="out"></div>
+
+  <section class="card intro">
+    الإشاعة تسبق الحقيقة بخطوة… و<b>رادارنا</b> يلحقها قبل أن تصل إلى مجموعة العائلة.<br>
+    مبادرة مجتمعية تحمي الوعي وتخدم الوطن 🇸🇦
+  </section>
+
+  <h2>📡 فكرة الرادار</h2>
+  <div class="steps">
+    <div class="step"><div class="ic">📥</div><h3>ألصق أو ارفع</h3><p>الصق نص الخبر، أو ارفع لقطة شاشة له من واتساب أو X أو سناب.</p></div>
+    <div class="step"><div class="ic">🔎</div><h3>نفحص</h3><p>نفكك الخبر إلى ادعاءات، ونبحث عن كل ادعاء في مصادر موثوقة فقط.</p></div>
+    <div class="step"><div class="ic">⚖️</div><h3>تعرف الحقيقة</h3><p>حكم بأربعة ألوان: صحيح أو مضلل أو كاذب أو غير مؤكد، مع الدليل والرابط.</p></div>
+  </div>
+
+  <h2>🗂️ من أين نستقي الأخبار؟</h2>
+  <div class="src-grid">
+    <div class="src"><h3>🏛️ الجهات الرسمية السعودية</h3><ul>
+      <li>وكالة الأنباء السعودية</li><li>وزارة الصحة · وزارة الداخلية</li><li>وزارة الإعلام · وزارة التعليم</li>
+      <li>وزارة الموارد البشرية والتنمية الاجتماعية</li><li>هيئة الغذاء والدواء</li>
+      <li>الهيئة العامة للإحصاء · البنك المركزي السعودي</li><li>المركز الوطني للأرصاد</li><li>البوابة الوطنية الموحدة</li></ul></div>
+    <div class="src"><h3>📰 الإعلام السعودي</h3><ul>
+      <li>عرب نيوز</li><li>عكاظ</li><li>الرياض</li><li>الشرق الأوسط</li><li>العربية</li></ul></div>
+    <div class="src"><h3>🌍 وكالات الخليج</h3><ul>
+      <li>وام (الإمارات)</li><li>كونا (الكويت)</li><li>قنا (قطر)</li><li>بنا (البحرين)</li><li>وكالة الأنباء العمانية</li></ul></div>
+    <div class="src"><h3>🕌 الوكالات العربية</h3><ul>
+      <li>بترا (الأردن)</li><li>أنباء الشرق الأوسط (مصر)</li></ul></div>
+    <div class="src"><h3>🌐 المؤسسات العالمية</h3><ul>
+      <li>الجزيرة</li><li>فرانس 24</li><li>منظمة الصحة العالمية</li><li>الأمم المتحدة</li></ul></div>
+    <div class="src"><h3>✅ منصات التحقق</h3><ul>
+      <li>فتبينوا</li><li>مسبار</li></ul></div>
+  </div>
+  <div class="pill">29 مصدراً فقط · لا يبحث الرادار خارج هذه القائمة</div>
+  <div class="hint" style="text-align:center">القائمة الكاملة بالنطاقات متاحة علناً في <a href="/api/sources" style="color:var(--green)">/api/sources</a></div>
 </main>
 
 <footer>
