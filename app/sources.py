@@ -74,11 +74,9 @@ ARAB_AGENCIES = [
 
 ARAB_MEDIA = [
     "ahram.org.eg",          # الأهرام
-    "almasryalyoum.com",     # المصري اليوم
     "alghad.com",            # الغد (الأردن)
     "jordantimes.com",       # Jordan Times
     "skynewsarabia.com",     # سكاي نيوز عربية
-    "independentarabia.com", # إندبندنت عربية
 ]
 
 INTERNATIONAL = [
@@ -86,9 +84,7 @@ INTERNATIONAL = [
     "france24.com",
     "who.int",
     "un.org",
-    "dw.com",          # DW
     "aa.com.tr",       # وكالة الأناضول
-    "theguardian.com",
     "cnn.com",
     "imf.org",         # صندوق النقد الدولي
     "worldbank.org",   # البنك الدولي
@@ -97,7 +93,6 @@ INTERNATIONAL = [
 FACT_CHECKERS = [
     "fatabyyano.net",     # فتبينوا
     "misbar.com",         # مسبار
-    "factcheck.afp.com",  # AFP Fact Check
     "snopes.com",         # Snopes
 ]
 
