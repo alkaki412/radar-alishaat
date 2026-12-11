@@ -40,9 +40,6 @@ ARAB_AGENCIES = [
 ]
 
 INTERNATIONAL = [
-    "reuters.com",
-    "apnews.com",
-    "bbc.com",
     "aljazeera.net",
     "france24.com",
     "who.int",
