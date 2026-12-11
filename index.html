@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رادار الإشاعات — درع المجتمع ضد التضليل</title>
+<style>
+  :root { --green:#0b6b3a; --green-d:#064d29; --bg:#f4f7f5; --ink:#17231c; --mut:#5b6b62; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif; background:var(--bg); color:var(--ink); line-height:1.8; }
+  header { background:linear-gradient(135deg,var(--green-d),var(--green)); color:#fff; padding:2.2rem 1rem 3rem; text-align:center; }
+  header h1 { margin:.2rem 0; font-size:1.9rem; }
+  header p { margin:.3rem auto 0; max-width:640px; opacity:.92; }
+  main { max-width:720px; margin:-1.8rem auto 2rem; padding:0 1rem; }
+  .card { background:#fff; border-radius:14px; padding:1.2rem; box-shadow:0 4px 18px rgba(0,0,0,.08); margin-bottom:1rem; }
+  textarea { width:100%; min-height:130px; padding:.8rem; border:1px solid #cfd9d3; border-radius:10px; font:inherit; resize:vertical; }
+  .row { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; margin-top:.7rem; }
+  .file { flex:1; min-width:200px; font-size:.9rem; color:var(--mut); }
+  button { background:var(--green); color:#fff; border:0; border-radius:10px; padding:.75rem 1.6rem; font:inherit; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:wait; }
+  #preview { max-width:100%; max-height:200px; border-radius:10px; margin-top:.7rem; display:none; }
+  .hint { color:var(--mut); font-size:.88rem; margin-top:.5rem; }
+  .badge { display:inline-block; padding:.25rem .8rem; border-radius:99px; font-weight:700; color:#fff; font-size:.95rem; }
+  .true { background:#1b9a4b; } .misleading { background:#d99a00; } .false { background:#cf3a3a; } .unverified { background:#6f7b75; }
+  .claim { border-right:4px solid #cfd9d3; padding:.2rem .8rem; margin:.9rem 0; }
+  .claim h3 { margin:.2rem 0; font-size:1rem; }
+  .src a { color:var(--green); word-break:break-all; font-size:.88rem; }
+  .advice { background:#eef6f1; border-radius:10px; padding:.7rem .9rem; margin-top:.8rem; }
+  .err { color:#b02a2a; font-weight:700; }
+  footer { text-align:center; color:var(--mut); font-size:.85rem; padding:0 1rem 2rem; }
+</style>
+</head>
+<body>
+<header>
+  <div style="font-size:2.4rem">📡🇸🇦</div>
+  <h1>رادار الإشاعات</h1>
+  <p>درع المجتمع ضد التضليل — الصق الخبر أو ارفع صورته، ويفحصه الرادار في مصادر رسمية وموثوقة فقط.</p>
+</header>
+
+<main>
+  <div class="card">
+    <textarea id="text" maxlength="4000" placeholder="الصق نص الخبر أو الرسالة هنا…"></textarea>
+    <div class="row">
+      <input class="file" type="file" id="image" accept="image/png,image/jpeg,image/webp">
+      <button id="go">افحص الخبر 🔍</button>
+    </div>
+    <img id="preview" alt="معاينة الصورة">
+    <div class="hint">يمكنك الاكتفاء بالنص أو الصورة أو الجمع بينهما. لا نحتفظ بما ترسله.</div>
+  </div>
+  <div id="out"></div>
+</main>
+
+<footer>
+  أداة مساعدة مجتمعية، وليست جهة رسمية. تحقق دائماً من القنوات الرسمية قبل النشر.<br>
+  مبادرة مجتمعية من أحمد كعكي — خدمةً للوعي والوطن 🇸🇦
+</footer>
+
+<script>
+const LABELS = { true:"🟢 صحيح", misleading:"🟡 مضلل", false:"🔴 كاذب", unverified:"⚪ غير مؤكد" };
+const $ = id => document.getElementById(id);
+
+$("image").addEventListener("change", e => {
+  const f = e.target.files[0], p = $("preview");
+  if (!f) { p.style.display = "none"; return; }
+  p.src = URL.createObjectURL(f); p.style.display = "block";
+});
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;   // textContent: حماية من حقن HTML
+  return n;
+}
+
+function render(r) {
+  const out = $("out"); out.replaceChildren();
+  const box = el("div", "card");
+  const head = el("div");
+  head.append(el("strong", "", "الحكم العام: "));
+  head.append(el("span", "badge " + r.overall_verdict, LABELS[r.overall_verdict] || LABELS.unverified));
+  box.append(head);
+
+  (r.claims || []).forEach(c => {
+    const d = el("div", "claim");
+    d.append(el("h3", "", "🧾 " + c.claim));
+    d.append(el("span", "badge " + c.verdict, LABELS[c.verdict] || LABELS.unverified));
+    d.append(el("p", "", "📌 " + c.evidence));
+    (c.sources || []).forEach(s => {
+      if (!/^https?:\/\//.test(s.url)) return;
+      const p = el("div", "src"), a = el("a", "", (s.name || "المصدر") + " ↗");
+      a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      p.append(a); d.append(p);
+    });
+    box.append(d);
+  });
+  if (r.advice) box.append(el("div", "advice", "💡 " + r.advice));
+  out.append(box);
+}
+
+$("go").addEventListener("click", async () => {
+  const text = $("text").value.trim(), file = $("image").files[0];
+  if (!text && !file) { $("out").replaceChildren(el("div", "card err", "اكتب الخبر أو ارفع صورته أولاً.")); return; }
+  const fd = new FormData(); fd.append("text", text); if (file) fd.append("image", file);
+  const btn = $("go"); btn.disabled = true; btn.textContent = "الرادار يعمل… 📡";
+  $("out").replaceChildren(el("div", "card", "جارٍ تفكيك الادعاءات والبحث في المصادر الموثوقة، قد يستغرق ذلك نحو نصف دقيقة…"));
+  try {
+    const res = await fetch("/api/check", { method:"POST", body: fd });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "حدث خطأ غير متوقع");
+    render(data);
+  } catch (e) {
+    $("out").replaceChildren(el("div", "card err", "⚠️ " + e.message));
+  } finally { btn.disabled = false; btn.textContent = "افحص الخبر 🔍"; }
+});
+</script>
+</body>
+</html>
